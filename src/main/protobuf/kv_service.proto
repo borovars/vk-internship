@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package kv;
+
+import "google/protobuf/empty.proto";
+
+option java_package = "com.example.kv";
+option java_multiple_files = true;
+
+// Сообщение для ключа и значения
+message KVPair {
+    string key = 1;
+    optional bytes value = 2;
+}
+
+// Запрос для операций по ключу
+message KeyRequest {
+    string key = 1;
+}
+
+// Запрос для range
+message RangeRequest {
+    string key_since = 1;
+    string key_to = 2;
+}
+
+// Ответ для count
+message CountResponse {
+    int64 count = 1;
+}
+
+// Ответ с одним KV
+message KVResponse {
+    KVPair kv = 1;
+}
+
+// Сервис KV
+service KVService {
+    // Сохраняет или обновляет ключ
+    rpc Put(KVPair) returns (KVResponse);
+
+    // Получает значение по ключу
+    rpc Get(KeyRequest) returns (KVResponse);
+
+    // Удаляет ключ
+    rpc Delete(KeyRequest) returns (KVResponse);
+
+    // Возвращает поток ключ-значение по диапазону
+    rpc Range(RangeRequest) returns (stream KVResponse);
+
+    // Возвращает количество записей в базе
+    rpc Count(google.protobuf.Empty) returns (CountResponse);
+}

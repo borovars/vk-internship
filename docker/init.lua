@@ -3,8 +3,8 @@ box.cfg{
     memtx_memory = 512 * 1024 * 1024,
 }
 
-box.schema.user.create('app', { password = 'app', if_not_exists = true })
-box.schema.user.grant('app', 'read,write,execute', 'universe', nil, { if_not_exists = true })
+box.schema.user.create('spider', { password = 'spider', if_not_exists = true })
+box.schema.user.grant('spider', 'read,write,execute', 'universe', nil, { if_not_exists = true })
 
 local s = box.schema.space.create('KV', { if_not_exists = true })
 
@@ -19,3 +19,7 @@ s:create_index('primary', {
         { field = 'key', type = 'string' }
     }
 })
+
+function kv_count()
+    return box.space.KV:count()
+end

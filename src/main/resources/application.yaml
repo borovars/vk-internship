@@ -1,0 +1,9 @@
+grpc:
+  server:
+    port: 9090
+
+tarantool:
+  host: localhost
+  port: 3301
+  user: spider
+  password: spider

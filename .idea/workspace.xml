@@ -5,16 +5,39 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="afa57e22-4ca3-4959-9a81-4523911bd314" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/tarantoolGrpc/Application.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/tarantoolGrpc/KVGrpcService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/tarantoolGrpc/KVRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/tarantoolGrpc/TarantoolConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/protobuf/kv_service.proto" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/application.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/init.lua" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/example/tarantoolGrpc/KVGrpcServiceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/example/tarantoolGrpc/KVRepositoryIntegrationTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/init.lua" beforeDir="false" afterPath="$PROJECT_DIR$/docker/init.lua" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Main.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 3
-}]]></component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
   <component name="ProjectId" id="3Bvl9ZQdMUbSgCQF9JxlvDhDV1m" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
@@ -23,11 +46,115 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.Application.executor": "Run",
+    "JUnit.KVGrpcServiceTest.count_emptySpace_returnsZero.executor": "Run",
+    "JUnit.KVGrpcServiceTest.count_returnsNumberOfRecords.executor": "Run",
+    "JUnit.KVGrpcServiceTest.delete_existingKey_returnsDeletedRecord.executor": "Run",
+    "JUnit.KVGrpcServiceTest.delete_missingKey_returnsNotFound.executor": "Run",
+    "JUnit.KVGrpcServiceTest.executor": "Run",
+    "JUnit.KVGrpcServiceTest.get_existingKeyWithNullValue_returnsAbsentValue.executor": "Run",
+    "JUnit.KVGrpcServiceTest.get_existingKey_returnsValue.executor": "Run",
+    "JUnit.KVGrpcServiceTest.get_missingKey_returnsNotFound.executor": "Run",
+    "JUnit.KVGrpcServiceTest.get_repositoryThrows_returnsInternalError.executor": "Run",
+    "JUnit.KVGrpcServiceTest.put_repositoryThrows_returnsInternalError.executor": "Run",
+    "JUnit.KVGrpcServiceTest.put_withNullValue_savesNullAndReturnsAbsentValue.executor": "Run",
+    "JUnit.KVGrpcServiceTest.put_withValue_savesAndReturns.executor": "Run",
+    "JUnit.KVGrpcServiceTest.range_emptyResult_returnsEmptyStream.executor": "Run",
+    "JUnit.KVGrpcServiceTest.range_repositoryThrows_returnsInternalError.executor": "Run",
+    "JUnit.KVGrpcServiceTest.range_returnsStreamOfPairs.executor": "Run",
+    "JUnit.KVRepositoryIntegrationTest.executor": "Run",
+    "Maven.tarantool-grpc [clean,dependency:tree...].executor": "Run",
+    "Maven.tarantool-grpc [clean].executor": "Run",
+    "Maven.tarantool-grpc [compile].executor": "Run",
+    "Maven.tarantool-grpc [dependency:tree...].executor": "Run",
+    "Maven.vk-intern [clean].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
-    "onboarding.tips.debug.path": "D:/Practicum Projects/vk-intern/src/main/java/ru/practicum/Main.java"
+    "last_opened_file_path": "D:/Practicum Projects/vk-intern/src/main/resources",
+    "onboarding.tips.debug.path": "D:/Practicum Projects/vk-intern/src/main/java/ru/practicum/Main.java",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Practicum Projects\vk-intern\src\main\resources" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Practicum Projects\vk-intern\src\main\resources" />
+      <recent name="D:\Practicum Projects\vk-intern\src\main" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.example.tarantoolGrpc" />
+      <recent name="com.example" />
+      <recent name="" />
+    </key>
+  </component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="mvn dependency:tree -Dincludes=com.fasterxml.jackson.core,com.fasterxml.jackson.databind,com.fasterxml.jackson.dataformat,org.msgpack" />
+      <command value="mvn clean dependency:tree -Dincludes=com.fasterxml.jackson" />
+      <command value="mvn dependency:tree -Dincludes=com.fasterxml.jackson" />
+    </option>
+  </component>
+  <component name="RunManager" selected="Application.Application">
+    <configuration name="Application" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.example.tarantoolGrpc.Application" />
+      <module name="vk-intern" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="KVGrpcServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="vk-intern" />
+      <option name="PACKAGE_NAME" value="com.example.tarantoolGrpc" />
+      <option name="MAIN_CLASS_NAME" value="com.example.tarantoolGrpc.KVGrpcServiceTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="KVGrpcServiceTest.count_emptySpace_returnsZero" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="vk-intern" />
+      <option name="PACKAGE_NAME" value="com.example.tarantoolGrpc" />
+      <option name="MAIN_CLASS_NAME" value="com.example.tarantoolGrpc.KVGrpcServiceTest" />
+      <option name="METHOD_NAME" value="count_emptySpace_returnsZero" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="KVGrpcServiceTest.count_returnsNumberOfRecords" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="vk-intern" />
+      <option name="PACKAGE_NAME" value="com.example.tarantoolGrpc" />
+      <option name="MAIN_CLASS_NAME" value="com.example.tarantoolGrpc.KVGrpcServiceTest" />
+      <option name="METHOD_NAME" value="count_returnsNumberOfRecords" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="KVRepositoryIntegrationTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="vk-intern" />
+      <option name="PACKAGE_NAME" value="com.example.tarantoolGrpc" />
+      <option name="MAIN_CLASS_NAME" value="com.example.tarantoolGrpc.KVRepositoryIntegrationTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.Application" />
+        <item itemvalue="JUnit.KVGrpcServiceTest" />
+        <item itemvalue="JUnit.KVRepositoryIntegrationTest" />
+        <item itemvalue="JUnit.KVGrpcServiceTest.count_emptySpace_returnsZero" />
+        <item itemvalue="JUnit.KVGrpcServiceTest.count_returnsNumberOfRecords" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -39,15 +166,15 @@
     </task>
     <servers />
   </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ru/practicum/Main.java</url>
-          <line>13</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
