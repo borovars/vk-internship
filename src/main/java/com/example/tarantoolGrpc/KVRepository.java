@@ -28,9 +28,9 @@ public class KVRepository {
     }
 
     /**
-     * put(key, value) — replace работает как upsert: вставляет или перезаписывает.
-     * value может быть null (nullable varbinary в Tarantool).
-     * Кортеж = [key, value], порядок полей совпадает со схемой спейса.
+     * put(key, value) — replace вставляет или перезаписывает
+     * value может быть null
+     * Кортеж = [key, value]
      */
     public List<?> put(String key, byte[] value) {
         // Arrays.asList допускает null-элементы
@@ -40,8 +40,8 @@ public class KVRepository {
     }
 
     /**
-     * get(key) — точный поиск по первичному ключу.
-     * Возвращает кортеж [key, value] или null если не найдено.
+     * get(key) — поиск по ключу
+     * Возвращает кортеж [key, value] или null
      */
     public List<?> get(String key) {
         SelectOptions opts = SelectOptions.builder()
@@ -58,8 +58,8 @@ public class KVRepository {
     }
 
     /**
-     * delete(key) — удаление по первичному ключу.
-     * Возвращает удалённый кортеж или null.
+     * delete(key) — удаление по ключу
+     * Возвращает удалённый кортеж или null
      */
     public List<?> delete(String key) {
         Tuple<List<?>> result = space().delete(List.of(key)).join();
@@ -67,15 +67,14 @@ public class KVRepository {
     }
 
     /**
-     * range(keySince, keyTo) — стриминговый обход диапазона.
-     * <p>
-     * Алгоритм keyset-пагинации (O(N) по данным, не O(N²)):
-     * 1. Первый батч: SELECT с iterator=GE от keySince
-     * 2. Следующий батч: SELECT с iterator=GT от последнего ключа предыдущего батча
-     * 3. Стоп: пустой результат ИЛИ первый ключ > keyTo
-     * <p>
-     * Consumer<List<?>> - колбэк, который вызывается для каждого кортежа.
-     * Это позволяет KvGrpcService сразу стримить ответ клиенту, не накапливая всё в памяти.
+     * range(keySince, keyTo) обходит записи в заданном диапазоне
+     * Используется keyset-пагинация
+     * 1. Первый батч: SELECT с iterator = GE от keySince
+     * 2. Следующие батчи: SELECT с iterator = GT от последнего ключа предыдущего батча
+     * 3. Завершение: если результат пустой или первый ключ > keyTo
+     *
+     * Consumer<List<?>> вызывается для каждого полученного батча,
+     * чтобы сразу отправлять данные не накапливая их в памяти.
      */
     public void range(String keySince, String keyTo, Consumer<List<?>> tupleConsumer) {
         String currentKey = keySince;
@@ -100,7 +99,7 @@ public class KVRepository {
                 List<?> row = tuple.get();
                 String rowKey = (String) row.getFirst();
 
-                // Строки сравниваются лексикографически (как в Tarantool для type='string')
+                // Строки сравниваются лексикографически
                 if (rowKey.compareTo(keyTo) > 0) {
                     return; // вышли за правую границу — стоп
                 }
@@ -120,14 +119,13 @@ public class KVRepository {
     }
 
     /**
-     * count() — количество записей.
-     * Вызываем Lua-функцию kv_count() через iproto call.
-     * box.space.KV:count() работает эффективно через индекс.
+     * count() возвращает количество записей
+     * Вызываем Lua-функцию kv_count()
+     * box.space.KV:count() работает через индекс
      */
     public long count() {
         var response = client.call("kv_count").join();
         List<?> result = response.get();
-        // Tarantool возвращает [[N]] — двойной список из-за iproto-упаковки
         if (result == null || result.isEmpty()) return 0;
         Object first = result.getFirst();
         if (first instanceof List<?> inner) {

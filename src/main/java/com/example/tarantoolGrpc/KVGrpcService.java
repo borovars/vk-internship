@@ -22,6 +22,11 @@ public class KVGrpcService extends KVServiceGrpc.KVServiceImplBase {
         this.repository = repository;
     }
 
+    /**
+     * Сохраняет или перезаписывает запись по ключу
+     * Если поле value не задано, сохраняет null
+     * Возвращает сохранённую запись
+     */
     @Override
     public void put(KVPair request, StreamObserver<KVResponse> responseObserver) {
         String key = request.getKey();
@@ -40,6 +45,11 @@ public class KVGrpcService extends KVServiceGrpc.KVServiceImplBase {
         }
     }
 
+    /**
+     * Возвращает запись по ключу
+     * Если ключ не найден - возвращает статус NOT_FOUND
+     * Если value был сохранён как null - поле value в ответе absent
+     */
     @Override
     public void get(KeyRequest request, StreamObserver<KVResponse> responseObserver) {
         String key = request.getKey();
@@ -66,6 +76,11 @@ public class KVGrpcService extends KVServiceGrpc.KVServiceImplBase {
         }
     }
 
+    /**
+     * Удаляет запись по ключу
+     * Если ключ не найден - возвращает статус NOT_FOUND
+     * Возвращает удалённую запись
+     */
     @Override
     public void delete(KeyRequest request, StreamObserver<KVResponse> responseObserver) {
         String key = request.getKey();
@@ -92,6 +107,11 @@ public class KVGrpcService extends KVServiceGrpc.KVServiceImplBase {
         }
     }
 
+    /**
+     * Стримит записи в диапазоне ключей [keySince, keyTo] включительно
+     * Использует keyset-пагинацию в репозитории - каждый кортеж отправляется
+     * клиенту сразу
+     */
     @Override
     public void range(RangeRequest request, StreamObserver<KVResponse> responseObserver) {
         String keySince = request.getKeySince();
@@ -113,6 +133,9 @@ public class KVGrpcService extends KVServiceGrpc.KVServiceImplBase {
         }
     }
 
+    /**
+     * Возвращает общее количество записей в хранилище
+     */
     @Override
     public void count(Empty request, StreamObserver<CountResponse> responseObserver) {
         log.debug("count: called");
@@ -129,6 +152,10 @@ public class KVGrpcService extends KVServiceGrpc.KVServiceImplBase {
         }
     }
 
+    /**
+     * Конвертирует кортеж Tarantool [key, value] в proto-ответ KVResponse
+     * Если value равен null - поле value в KVPair остаётся absent
+     */
     private KVResponse buildResponse(List<?> row) {
         if (row == null || row.isEmpty()) {
             return KVResponse.newBuilder().build();
