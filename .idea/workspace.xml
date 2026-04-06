@@ -5,20 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="afa57e22-4ca3-4959-9a81-4523911bd314" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/tarantoolGrpc/Application.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/tarantoolGrpc/KVGrpcService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/tarantoolGrpc/KVRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/tarantoolGrpc/TarantoolConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/protobuf/kv_service.proto" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/application.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/init.lua" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/example/tarantoolGrpc/KVGrpcServiceTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/example/tarantoolGrpc/KVRepositoryIntegrationTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/init.lua" beforeDir="false" afterPath="$PROJECT_DIR$/docker/init.lua" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/Main.java" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,9 +51,11 @@
     "JUnit.KVGrpcServiceTest.range_returnsStreamOfPairs.executor": "Run",
     "JUnit.KVRepositoryIntegrationTest.executor": "Run",
     "Maven.tarantool-grpc [clean,dependency:tree...].executor": "Run",
+    "Maven.tarantool-grpc [clean,test].executor": "Run",
     "Maven.tarantool-grpc [clean].executor": "Run",
     "Maven.tarantool-grpc [compile].executor": "Run",
     "Maven.tarantool-grpc [dependency:tree...].executor": "Run",
+    "Maven.tarantool-grpc [test].executor": "Run",
     "Maven.vk-intern [clean].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "master",
@@ -97,9 +86,10 @@
       <command value="mvn dependency:tree -Dincludes=com.fasterxml.jackson.core,com.fasterxml.jackson.databind,com.fasterxml.jackson.dataformat,org.msgpack" />
       <command value="mvn clean dependency:tree -Dincludes=com.fasterxml.jackson" />
       <command value="mvn dependency:tree -Dincludes=com.fasterxml.jackson" />
+      <command value="mvn clean test" />
     </option>
   </component>
-  <component name="RunManager" selected="Application.Application">
+  <component name="RunManager" selected="JUnit.KVGrpcServiceTest">
     <configuration name="Application" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.example.tarantoolGrpc.Application" />
       <module name="vk-intern" />
@@ -147,8 +137,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.Application" />
         <item itemvalue="JUnit.KVGrpcServiceTest" />
+        <item itemvalue="Application.Application" />
         <item itemvalue="JUnit.KVRepositoryIntegrationTest" />
         <item itemvalue="JUnit.KVGrpcServiceTest.count_emptySpace_returnsZero" />
         <item itemvalue="JUnit.KVGrpcServiceTest.count_returnsNumberOfRecords" />
